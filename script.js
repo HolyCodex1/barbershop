@@ -88,12 +88,7 @@ const buildSite = (data) => {
           <a class="logo focus-logo" href="#top" aria-label="${escapeHtml(`${data.brand.mark} ${data.brand.name}`)}">
             <span class="logo-mark focus-segment">${escapeHtml(data.brand.mark)}</span>
             <span class="logo-main focus-segment">${escapeHtml(data.brand.name)}</span>
-            <span class="logo-focus-frame" aria-hidden="true">
-              <span class="logo-corner top-left"></span>
-              <span class="logo-corner top-right"></span>
-              <span class="logo-corner bottom-left"></span>
-              <span class="logo-corner bottom-right"></span>
-            </span>
+            <span class="logo-line" aria-hidden="true"></span>
           </a>
 
           <button
@@ -729,77 +724,12 @@ const setupCursorGlow = () => {
   });
 };
 
-const setupLogoFocus = () => {
-  const logos = document.querySelectorAll(".focus-logo");
-
-  logos.forEach((logo) => {
-    const segments = Array.from(logo.querySelectorAll(".focus-segment"));
-    const frame = logo.querySelector(".logo-focus-frame");
-
-    if (!segments.length || !frame) {
-      return;
-    }
-
-    let activeIndex = 0;
-    let intervalId = null;
-
-    const updateFrame = (index) => {
-      const target = segments[index];
-      const parentRect = logo.getBoundingClientRect();
-      const targetRect = target.getBoundingClientRect();
-
-      logo.style.setProperty("--logo-focus-x", `${targetRect.left - parentRect.left}px`);
-      logo.style.setProperty("--logo-focus-y", `${targetRect.top - parentRect.top}px`);
-      logo.style.setProperty("--logo-focus-w", `${targetRect.width}px`);
-      logo.style.setProperty("--logo-focus-h", `${targetRect.height}px`);
-
-      segments.forEach((segment, segmentIndex) => {
-        segment.classList.toggle("is-focused", segmentIndex === index);
-        segment.classList.toggle("is-dimmed", segmentIndex !== index);
-      });
-    };
-
-    const startCycle = () => {
-      intervalId = window.setInterval(() => {
-        activeIndex = (activeIndex + 1) % segments.length;
-        updateFrame(activeIndex);
-      }, 1900);
-    };
-
-    const stopCycle = () => {
-      if (intervalId) {
-        window.clearInterval(intervalId);
-        intervalId = null;
-      }
-    };
-
-    segments.forEach((segment, index) => {
-      segment.addEventListener("pointerenter", () => {
-        stopCycle();
-        activeIndex = index;
-        updateFrame(activeIndex);
-      });
-    });
-
-    logo.addEventListener("pointerleave", () => {
-      stopCycle();
-      startCycle();
-    });
-
-    window.addEventListener("resize", () => updateFrame(activeIndex));
-
-    updateFrame(activeIndex);
-    startCycle();
-  });
-};
-
 applyTheme(siteData.theme);
 buildSite(siteData);
 setupMenu();
 setupReveal();
 setupButtonShine();
 setupBorderGlowCards();
-setupLogoFocus();
 setupCursorGlow();
 
 const year = document.getElementById("year");

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720">
+  <rect width="720" height="720" rx="34" fill="#121a17"/>
+  <path d="M120 176h480v330H120z" fill="none" stroke="#d3e6db" stroke-opacity=".16"/>
+  <path d="M190 250h140v256H190zM390 250h140v256H390z" fill="none" stroke="#9fd8b5" stroke-opacity=".34" stroke-width="3"/>
+  <path d="M190 506h140M390 506h140" stroke="#f4f7f2" stroke-opacity=".42" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="260" cy="350" r="56" fill="none" stroke="#d3e6db" stroke-opacity=".22"/>
+  <circle cx="460" cy="350" r="56" fill="none" stroke="#d3e6db" stroke-opacity=".22"/>
+  <text x="86" y="620" fill="#f4f7f2" font-family="Manrope, Arial, sans-serif" font-size="30" font-weight="800">НЕ ПОТОК</text>
+</svg>
